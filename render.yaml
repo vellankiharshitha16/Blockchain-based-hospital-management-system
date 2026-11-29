@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: blockchain-hospital-management
+    runtime: docker
+    plan: free
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: PINATA_JWT
+        sync: false

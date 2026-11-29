@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediChain AI — Blockchain Hospital Management System</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Animated Ambient Background -->
+    <div class="bg-canvas" aria-hidden="true">
+        <div class="bg-grid"></div>
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+    </div>
+
+    <!-- 3-Second Splash Screen -->
+    <div id="splashScreen" class="splash-screen" role="status" aria-label="Loading MediChain AI">
+        <div class="splash-inner">
+            <div class="splash-emblem">
+                <div class="pulse-ring ring-1"></div>
+                <div class="pulse-ring ring-2"></div>
+                <div class="emblem-core">
+                    <svg class="emblem-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M32 6L54 15V31C54 45.2 44.6 56.2 32 60C19.4 56.2 10 45.2 10 31V15L32 6Z" stroke="url(#splashGrad)" stroke-width="2.5" fill="rgba(0, 229, 255, 0.08)"/>
+                        <path class="ecg-line" d="M16 33H24L27.5 23L32 42L36.5 27L39.5 33H48" stroke="#00e5ff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+                        <defs>
+                            <linearGradient id="splashGrad" x1="10" y1="6" x2="54" y2="60" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#00e5ff"/>
+                                <stop offset="0.5" stop-color="#6366f1"/>
+                                <stop offset="1" stop-color="#10b981"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+            </div>
+
+            <div class="splash-badge">WEB3 HEALTHCARE · AI ANOMALY ENGINE</div>
+            <h1 class="splash-title">MediChain <span>AI</span></h1>
+            <p class="splash-subtitle">Decentralized Patient Records &amp; Insurance Claim Intelligence</p>
+
+            <div class="splash-progress-wrap">
+                <div class="splash-progress-bar"></div>
+            </div>
+            <div id="splashStep" class="splash-step">Initializing Sepolia Web3 Bridge...</div>
+        </div>
+    </div>
+
+    <!-- Main Application Shell -->
+    <div id="appShell" class="container app-hidden">
+        <header class="hero-header">
+            <div class="hero-top-row">
+                <span class="live-pill">
+                    <span class="live-dot"></span>
+                    Sepolia · IPFS · Random Forest AI
+                </span>
+            </div>
+            <div class="hero-brand">
+                <div class="brand-icon" aria-hidden="true">
+                    <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <rect x="2" y="2" width="36" height="36" rx="10" fill="rgba(0,229,255,0.12)" stroke="rgba(0,229,255,0.45)" stroke-width="1.5"/>
+                        <path d="M17 11H23V17H29V23H23V29H17V23H11V17H17V11Z" fill="url(#heroCross)"/>
+                        <defs>
+                            <linearGradient id="heroCross" x1="11" y1="11" x2="29" y2="29" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#00e5ff"/>
+                                <stop offset="1" stop-color="#10b981"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <div>
+                    <h1>Hospital Patient Management System</h1>
+                    <p>Blockchain-Secured Clinical Records &amp; AI Fraud Detection</p>
+                </div>
+            </div>
+        </header>
+
+        <!-- Wallet Connection Section -->
+        <section class="wallet-section" aria-label="Wallet Connection">
+            <div class="wallet-controls">
+                <button id="connectBtn" class="btn btn-primary btn-glow">
+                    <span class="btn-icon">🦊</span>
+                    <span>Connect MetaMask</span>
+                </button>
+                <div class="wallet-badges">
+                    <div id="wallet" class="wallet-address"></div>
+                    <div id="role" class="network-info role-pill"></div>
+                    <div id="status" class="network-info status-pill"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Navigation Tabs -->
+        <nav class="tabs" role="tablist" aria-label="Hospital Sections">
+            <button class="tab-btn active" data-tab="patient" role="tab" aria-selected="true">
+                <span class="tab-ico">🩺</span>
+                <span>Patient Management</span>
+            </button>
+            <button class="tab-btn" data-tab="documents" role="tab" aria-selected="false">
+                <span class="tab-ico">📄</span>
+                <span>Medical Documents</span>
+            </button>
+            <button class="tab-btn" data-tab="insurance" role="tab" aria-selected="false">
+                <span class="tab-ico">🛡️</span>
+                <span>Insurance Claims</span>
+            </button>
+        </nav>
+
+        <!-- Patient Management Tab -->
+        <div id="patient" class="tab-content active" role="tabpanel">
+            <div class="dashboard-grid">
+                <div class="card card-accent-cyan">
+                    <div class="card-header">
+                        <span class="card-tag">ON-CHAIN WRITE</span>
+                        <h2>Patient Registration</h2>
+                    </div>
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label for="patientId">Patient ID</label>
+                            <input type="text" id="patientId" placeholder="e.g., P001">
+                        </div>
+                        <div class="form-group">
+                            <label for="admissionDate">Admission Date</label>
+                            <input type="date" id="admissionDate">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="patientName">Patient Name</label>
+                        <input type="text" id="patientName" placeholder="Full Name">
+                    </div>
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label for="disease">Diagnosis / Disease</label>
+                            <input type="text" id="disease" placeholder="e.g., Fracture, Fever">
+                        </div>
+                        <div class="form-group">
+                            <label for="doctor">Attending Doctor</label>
+                            <input type="text" id="doctor" placeholder="Doctor Name">
+                        </div>
+                    </div>
+                    <button id="registerBtn" class="btn btn-success btn-full">Register Patient</button>
+                </div>
+
+                <div class="card card-accent-indigo">
+                    <div class="card-header">
+                        <span class="card-tag">ON-CHAIN READ</span>
+                        <h2>Search Patient</h2>
+                    </div>
+                    <div class="form-group inline-search">
+                        <div class="search-input-wrap">
+                            <label for="searchId">Patient ID</label>
+                            <input type="text" id="searchId" placeholder="Enter Patient ID (e.g., P001)">
+                        </div>
+                        <button id="getBtn" class="btn btn-info">Get Patient</button>
+                    </div>
+                    <div id="patientResult" class="patient-details" data-placeholder="Patient record details from Sepolia will appear here."></div>
+                </div>
+
+                <div class="card card-accent-amber">
+                    <div class="card-header">
+                        <span class="card-tag">CLINICAL UPDATE</span>
+                        <h2>Update Patient</h2>
+                    </div>
+                    <div class="form-group">
+                        <label for="updatePatientId">Patient ID</label>
+                        <input type="text" id="updatePatientId" placeholder="Patient ID">
+                    </div>
+                    <div class="form-grid-2">
+                        <div class="form-group">
+                            <label for="updateDisease">Updated Diagnosis</label>
+                            <input type="text" id="updateDisease" placeholder="Updated Disease">
+                        </div>
+                        <div class="form-group">
+                            <label for="updateDoctor">Updated Doctor</label>
+                            <input type="text" id="updateDoctor" placeholder="Updated Doctor">
+                        </div>
+                    </div>
+                    <button id="updateBtn" class="btn btn-warning btn-full">Update Patient</button>
+                </div>
+
+                <div class="card card-accent-emerald">
+                    <div class="card-header">
+                        <span class="card-tag">IPFS LINK</span>
+                        <h2>Link IPFS CID</h2>
+                    </div>
+                    <div class="form-group">
+                        <label for="cidPatientId">Patient ID</label>
+                        <input type="text" id="cidPatientId" placeholder="Patient ID">
+                    </div>
+                    <div class="form-group">
+                        <label for="manualCID">IPFS CID</label>
+                        <input type="text" id="manualCID" placeholder="bafy... / Qm...">
+                    </div>
+                    <button id="addCIDBtn" class="btn btn-success btn-full">Link CID to Patient</button>
+                    <p id="cidResult" class="cid-status">No CID linked yet.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Medical Documents Tab -->
+        <div id="documents" class="tab-content" role="tabpanel">
+            <div class="dashboard-grid">
+                <div class="card card-accent-emerald">
+                    <div class="card-header">
+                        <span class="card-tag">PINATA IPFS + BLOCKCHAIN</span>
+                        <h2>Upload Medical Document</h2>
+                    </div>
+                    <form id="uploadDocumentForm">
+                        <div class="form-grid-2">
+                            <div class="form-group">
+                                <label for="docPatientId">Patient ID</label>
+                                <input type="text" id="docPatientId" placeholder="e.g., P001" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="docId">Document ID</label>
+                                <input type="text" id="docId" required placeholder="e.g., DOC001">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="docType">Document Type</label>
+                            <select id="docType" required>
+                                <option value="">Select Document Type</option>
+                                <option value="blood_report">Blood Report</option>
+                                <option value="prescription">Prescription</option>
+                                <option value="scan_report">Scan Report</option>
+                                <option value="xray">X-Ray</option>
+                                <option value="mri">MRI</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="medicalFile">Choose File (PDF, JPG, PNG)</label>
+                            <input type="file" id="medicalFile" class="file-input" accept=".pdf,.jpg,.jpeg,.png" required>
+                        </div>
+                        <p class="hint-note">Files upload to the configured IPFS gateway. Medical files are not encrypted by this app; use non-sensitive test files.</p>
+                        <button type="submit" class="btn btn-success btn-full">Upload to IPFS &amp; Record</button>
+                    </form>
+                </div>
+
+                <div class="card-stack">
+                    <div class="card card-accent-cyan">
+                        <div class="card-header">
+                            <span class="card-tag">UPLOAD STATUS</span>
+                            <h2>IPFS Upload Result</h2>
+                        </div>
+                        <div id="ipfsResult" class="ipfs-result" data-placeholder="Upload progress and IPFS CID will appear here."></div>
+                    </div>
+
+                    <div class="card card-accent-indigo">
+                        <div class="card-header">
+                            <span class="card-tag">AUDIT TRAIL</span>
+                            <h2>Document History</h2>
+                        </div>
+                        <div class="form-group inline-search">
+                            <div class="search-input-wrap">
+                                <label for="historyPatientId">Patient ID</label>
+                                <input type="text" id="historyPatientId" placeholder="Enter Patient ID">
+                            </div>
+                            <button id="getHistory" type="button" class="btn btn-info">Get Documents</button>
+                        </div>
+                        <div id="documentHistory" class="document-history" data-placeholder="Recorded patient documents will appear here."></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Insurance Claims Tab -->
+        <div id="insurance" class="tab-content" role="tabpanel">
+            <div class="dashboard-grid">
+                <div class="card card-accent-indigo">
+                    <div class="card-header">
+                        <span class="card-tag">AI + ON-CHAIN ANCHOR</span>
+                        <h2>Insurance Claim Analysis</h2>
+                    </div>
+                    <p class="hint-note">Only authorized insurance wallets can analyze and anchor claim hashes. Risk indicators assist human review and do not establish fraud.</p>
+                    <form id="claimAnalysisForm">
+                        <div class="form-grid-2">
+                            <div class="form-group">
+                                <label for="claimId">Claim ID</label>
+                                <input type="text" id="claimId" required placeholder="e.g., C001">
+                            </div>
+                            <div class="form-group">
+                                <label for="claimPatientId">Patient ID</label>
+                                <input type="text" id="claimPatientId" required placeholder="e.g., P001">
+                            </div>
+                        </div>
+                        <div class="form-grid-2">
+                            <div class="form-group">
+                                <label for="procedure">Procedure</label>
+                                <input type="text" id="procedure" required placeholder="e.g., Surgery, MRI, X-Ray">
+                            </div>
+                            <div class="form-group">
+                                <label for="claimAmount">Claim Amount (₹)</label>
+                                <input type="number" id="claimAmount" required placeholder="e.g., 50000">
+                            </div>
+                        </div>
+                        <div class="form-grid-3">
+                            <div class="form-group">
+                                <label for="claimDate">Claim Date</label>
+                                <input type="date" id="claimDate" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="previousClaims">Previous Claims</label>
+                                <input type="number" id="previousClaims" required min="0" placeholder="0">
+                            </div>
+                            <div class="form-group">
+                                <label for="daysSinceLastClaim">Days Since Last</label>
+                                <input type="number" id="daysSinceLastClaim" required min="0" placeholder="30">
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-glow btn-full">Analyze Claim &amp; Anchor Hash</button>
+                    </form>
+                </div>
+
+                <div class="card card-accent-emerald">
+                    <div class="card-header">
+                        <span class="card-tag">ML PREDICTION OUTPUT</span>
+                        <h2>AI Analysis Result</h2>
+                    </div>
+                    <div id="aiResult" class="ai-result" data-placeholder="AI risk prediction, document consistency check, and confidence score will appear here."></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer>
+            <p>Powered by Ethereum Sepolia, Pinata IPFS &amp; Random Forest Anomaly Detection</p>
+            <p>© 2026 MediChain AI Hospital Management System</p>
+        </footer>
+    </div>
+
+    <script>
+        (function () {
+            const splash = document.getElementById("splashScreen");
+            const shell = document.getElementById("appShell");
+            const stepText = document.getElementById("splashStep");
+            const steps = [
+                "Initializing Sepolia Web3 Bridge...",
+                "Connecting IPFS Document Gateway...",
+                "Warming Up AI Anomaly Engine..."
+            ];
+
+            let idx = 0;
+            const stepInterval = setInterval(() => {
+                idx = Math.min(idx + 1, steps.length - 1);
+                if (stepText) stepText.textContent = steps[idx];
+            }, 950);
+
+            function dismissSplash() {
+                clearInterval(stepInterval);
+                if (splash && !splash.classList.contains("splash-exit")) {
+                    splash.classList.add("splash-exit");
+                }
+                if (shell) {
+                    shell.classList.remove("app-hidden");
+                    shell.classList.add("app-visible");
+                }
+                setTimeout(() => {
+                    if (splash && splash.parentNode) {
+                        splash.remove();
+                    }
+                }, 650);
+            }
+
+            setTimeout(dismissSplash, 3000);
+        })();
+    </script>
+    <script src="https://cdn.jsdelivr.net/npm/ethers@6.7.0/dist/ethers.umd.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>

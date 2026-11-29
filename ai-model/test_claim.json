@@ -1,0 +1,11 @@
+{
+  "claim_id": "C001",
+  "patient_id": "P001",
+  "procedure": "Surgery",
+  "claim_amount": 50000,
+  "claim_date": "2026-01-20",
+  "previous_claims": 1,
+  "days_since_last_claim": 30,
+  "procedure_frequency": 1,
+  "duplicate_claim": 0
+}

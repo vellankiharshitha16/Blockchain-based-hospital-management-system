@@ -1,0 +1,11 @@
+.git
+.env
+.env.local
+node_modules
+uploads
+artifacts
+cache
+*.log
+ai-model/*.pkl
+ai-model/temp_claim.json
+ai-model/training_results.json
